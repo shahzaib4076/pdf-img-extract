@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PDFExtract — PDF image extraction</title>
+    <base href="/" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Upload a PDF and download every embedded image, or just the ones you want. Files are processed in memory and not stored."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="" data-theme-color="light" />
+    <meta name="theme-color" content="" data-theme-color="dark" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PDFExtract — PDF image extraction" />
+    <meta
+      property="og:description"
+      content="Upload a PDF and download every embedded image, or just the ones you want. Files are processed in memory and not stored."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="PDFExtract — PDF image extraction" />
+    <meta
+      name="twitter:description"
+      content="Upload a PDF and download every embedded image, or just the ones you want. Files are processed in memory and not stored."
+    />
+
+    <link id="app-favicon" rel="icon" type="image/svg+xml" href="pdf-extract-icon.svg" />
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var choice = "system";
+        try {
+          var stored = localStorage.getItem("pdfextract-theme");
+          if (stored === "light" || stored === "dark" || stored === "system") {
+            choice = stored;
+          }
+        } catch (error) {
+          choice = "system";
+        }
+        var theme =
+          choice === "system"
+            ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : choice;
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme;
+
+        function paintThemeAssets() {
+          var styles = getComputedStyle(root);
+          var page = styles.getPropertyValue("--page").trim();
+          var metas = document.querySelectorAll('meta[name="theme-color"]');
+          for (var i = 0; i < metas.length; i += 1) {
+            var active = metas[i].getAttribute("data-theme-color") === theme;
+            if (active && page) {
+              metas[i].setAttribute("content", page);
+            }
+            metas[i].setAttribute("media", active ? "all" : "not all");
+          }
+
+          var favicon = document.getElementById("app-favicon");
+          var surface = styles.getPropertyValue("--surface").trim();
+          var border = styles.getPropertyValue("--line-strong").trim();
+          var ink = styles.getPropertyValue("--ink").trim();
+          var accent = styles.getPropertyValue("--accent").trim();
+          var primaryInk = styles.getPropertyValue("--primary-ink").trim();
+          if (favicon && surface && border && page && ink && accent && primaryInk) {
+            var svg =
+              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
+              '<rect x="1" y="1" width="30" height="30" rx="8" fill="' + surface + '" stroke="' + border + '" stroke-width="1.5"/>' +
+              '<path d="M7.5 6.5h8.25l3.75 3.75v12.25a1.5 1.5 0 0 1-1.5 1.5H7.5a1.5 1.5 0 0 1-1.5-1.5V8a1.5 1.5 0 0 1 1.5-1.5Z" fill="' + page + '" stroke="' + ink + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+              '<path d="M15.75 6.5V10.25h3.75" fill="none" stroke="' + ink + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<path d="M9 12.5h5M9 15.5h3.5" fill="none" stroke="' + ink + '" stroke-width="1.4" stroke-linecap="round"/>' +
+              '<rect x="13.5" y="14.5" width="12.5" height="11" rx="2.5" fill="' + accent + '" stroke="' + surface + '" stroke-width="1.5"/>' +
+              '<circle cx="17.25" cy="18.25" r="1.25" fill="' + primaryInk + '"/>' +
+              '<path d="M15.25 23.25l3.25-3.25 2.25 2.25 1.5-1.5 2 2.5" fill="none" stroke="' + primaryInk + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+              "</svg>";
+            favicon.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(svg));
+          }
+        }
+
+        paintThemeAssets();
+        document.addEventListener("DOMContentLoaded", paintThemeAssets);
+      })();
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+# Root .gitignore
+# Created for PDFExtract
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Node modules
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Angular
+.angular/
+dist/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local tooling
+.venv/
+.pytest_cache/

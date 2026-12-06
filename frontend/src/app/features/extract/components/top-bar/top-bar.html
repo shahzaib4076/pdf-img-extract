@@ -1,0 +1,94 @@
+<header role="banner" class="border-b border-line bg-surface">
+  <div
+    class="mx-auto flex h-16 w-full max-w-[75rem] items-center justify-between gap-4 px-[clamp(1rem,4vw,1.5rem)]"
+  >
+    <div class="flex items-center gap-2.5">
+      <svg
+        data-brand-icon
+        viewBox="0 0 32 32"
+        width="28"
+        height="28"
+        aria-hidden="true"
+        class="size-7 shrink-0"
+      >
+        <rect
+          x="1"
+          y="1"
+          width="30"
+          height="30"
+          rx="8"
+          class="fill-surface stroke-line-strong"
+          stroke-width="1.5"
+        />
+        <path
+          d="M7.5 6.5h8.25l3.75 3.75v12.25a1.5 1.5 0 0 1-1.5 1.5H7.5a1.5 1.5 0 0 1-1.5-1.5V8a1.5 1.5 0 0 1 1.5-1.5Z"
+          class="fill-page stroke-ink"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M15.75 6.5V10.25h3.75"
+          fill="none"
+          class="stroke-ink"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M9 12.5h5M9 15.5h3.5"
+          fill="none"
+          class="stroke-ink"
+          stroke-width="1.4"
+          stroke-linecap="round"
+        />
+        <rect
+          x="13.5"
+          y="14.5"
+          width="12.5"
+          height="11"
+          rx="2.5"
+          class="fill-accent stroke-surface"
+          stroke-width="1.5"
+        />
+        <circle cx="17.25" cy="18.25" r="1.25" class="fill-primary-ink" />
+        <path
+          d="M15.25 23.25l3.25-3.25 2.25 2.25 1.5-1.5 2 2.5"
+          fill="none"
+          class="stroke-primary-ink"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span class="text-body font-semibold tracking-tight text-ink-strong">PDFExtract</span>
+    </div>
+
+    <nav aria-label="Primary" class="flex items-center gap-1">
+      <a
+        href="#how-it-works"
+        class="hidden min-h-11 items-center rounded-[var(--radius-sm)] px-3 text-secondary text-ink-secondary transition-colors duration-[var(--motion-fast)] ease-[var(--ease-out)] hover:bg-subtle hover:text-ink min-[641px]:inline-flex"
+      >
+        How it works
+      </a>
+      <a
+        [href]="githubUrl"
+        target="_blank"
+        rel="noreferrer noopener"
+        class="hidden min-h-11 items-center gap-1.5 rounded-[var(--radius-sm)] px-3 text-secondary text-ink-secondary transition-colors duration-[var(--motion-fast)] ease-[var(--ease-out)] hover:bg-subtle hover:text-ink min-[641px]:inline-flex"
+      >
+        GitHub
+        <app-icon name="external" [size]="16" />
+      </a>
+      <a
+        [href]="githubUrl"
+        target="_blank"
+        rel="noreferrer noopener"
+        aria-label="PDFExtract on GitHub"
+        class="inline-flex size-11 items-center justify-center rounded-[var(--radius-sm)] text-ink-secondary transition-colors duration-[var(--motion-fast)] ease-[var(--ease-out)] hover:bg-subtle hover:text-ink min-[641px]:hidden"
+      >
+        <app-icon name="github" [size]="20" />
+      </a>
+      <app-theme-toggle />
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,68 @@
+<article
+  class="flex h-full flex-col overflow-hidden rounded-[var(--radius-sm)] border border-line bg-surface transition-colors duration-[var(--motion-fast)] ease-[var(--ease-out)] hover:border-line-strong"
+>
+  <div class="relative aspect-[4/3] bg-sunken">
+    @if (image().thumbnail; as thumbnail) {
+      <img
+        [src]="thumbnail"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        class="size-full object-contain"
+      />
+    } @else {
+      <span class="absolute inset-0 flex flex-col items-center justify-center gap-2 px-2 text-center text-ink-tertiary">
+        <app-icon name="image" [size]="24" />
+        <span class="text-caption">Preview unavailable</span>
+      </span>
+    }
+
+    <div class="absolute left-2 top-2 rounded-[var(--radius-sm)] border border-line bg-surface">
+      <app-checkbox
+        [checked]="selected()"
+        [ariaLabel]="selectLabel()"
+        (checkedChange)="toggled.emit()"
+      />
+    </div>
+
+    <div class="absolute right-2 top-2">
+      <button
+        type="button"
+        class="grid size-11 place-items-center rounded-[var(--radius-sm)] border border-line bg-surface text-ink-secondary hover:text-ink disabled:text-ink-tertiary"
+        [attr.aria-label]="downloadLabel()"
+        [attr.aria-busy]="downloading() ? 'true' : null"
+        [disabled]="downloading()"
+        (click)="download.emit()"
+      >
+        @if (downloading()) {
+          <app-spinner />
+        } @else {
+          <app-icon name="download" [size]="20" />
+        }
+      </button>
+    </div>
+  </div>
+
+  <div class="flex flex-1 flex-col gap-2 p-3">
+    <p
+      class="line-clamp-2 [overflow-wrap:anywhere] text-secondary font-medium text-ink"
+      [title]="image().name"
+    >
+      {{ image().name }}
+    </p>
+
+    <div class="mt-auto flex flex-wrap items-center gap-2 font-mono text-caption text-ink-secondary">
+      <app-badge>{{ image().format }}</app-badge>
+      <span>{{ dimensions() }}</span>
+      <span aria-hidden="true">·</span>
+      <span>{{ size() }}</span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5">
+      <app-badge>{{ page() }}</app-badge>
+      @if (extra(); as more) {
+        <app-badge>{{ more }}</app-badge>
+      }
+    </div>
+  </div>
+</article>

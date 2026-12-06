@@ -1,0 +1,54 @@
+<div
+  class="relative rounded-[var(--radius-md)] border border-line-control bg-surface transition-colors duration-[var(--motion-fast)] ease-[var(--ease-out)]"
+  [class.border-accent]="dragging()"
+  [class.bg-subtle]="dragging()"
+  (dragenter)="onDragEnter($event)"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute left-3 top-3 size-4 border-l-2 border-t-2 border-line-control"
+    [class.border-accent]="dragging()"
+  ></span>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute right-3 top-3 size-4 border-r-2 border-t-2 border-line-control"
+    [class.border-accent]="dragging()"
+  ></span>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute bottom-3 left-3 size-4 border-b-2 border-l-2 border-line-control"
+    [class.border-accent]="dragging()"
+  ></span>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute bottom-3 right-3 size-4 border-b-2 border-r-2 border-line-control"
+    [class.border-accent]="dragging()"
+  ></span>
+
+  <button
+    #trigger
+    type="button"
+    aria-describedby="dropzone-help"
+    class="flex min-h-56 w-full flex-col items-center justify-center rounded-[var(--radius-md)] px-6 py-10 text-center"
+    (click)="open()"
+  >
+    <span class="grid size-12 place-items-center rounded-[var(--radius-sm)] bg-subtle text-ink-secondary">
+      <app-icon name="pdf" [size]="24" />
+    </span>
+    <span class="mt-4 text-body font-semibold text-ink">Drag a PDF here, or choose a file</span>
+    <span id="dropzone-help" class="mt-1 text-secondary text-ink-secondary">{{ help() }}</span>
+  </button>
+
+  <input
+    #picker
+    type="file"
+    accept=".pdf,application/pdf"
+    class="sr-only"
+    tabindex="-1"
+    aria-hidden="true"
+    (change)="onPick($event)"
+  />
+</div>

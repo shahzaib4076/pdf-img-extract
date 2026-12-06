@@ -1,0 +1,17 @@
+<div
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-l2 min-[641px]:hidden"
+>
+  <div class="mx-auto flex w-full max-w-[75rem] gap-2">
+    <app-button
+      [fullWidth]="true"
+      [loading]="loading()"
+      [disabled]="disabled()"
+      (click)="primary.emit()"
+    >
+      {{ label() }}
+    </app-button>
+    @if (showReset()) {
+      <app-button variant="secondary" (click)="resetRequested.emit()">Reset</app-button>
+    }
+  </div>
+</div>

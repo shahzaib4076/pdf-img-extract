@@ -1,0 +1,17 @@
+<div
+  class="flex min-h-80 flex-col items-center justify-center rounded-[var(--radius-sm)] border border-line bg-subtle px-6 py-12 text-center"
+>
+  <span class="grid size-12 place-items-center rounded-[var(--radius-sm)] bg-surface text-ink-tertiary">
+    <app-icon name="image" [size]="24" />
+  </span>
+  <h2 #heading id="empty-heading" tabindex="-1" class="mt-4 text-h2 text-ink-strong">
+    No embedded images found
+  </h2>
+  <p class="mt-2 max-w-[36ch] text-secondary text-ink-secondary">
+    This PDF may contain only text or vector graphics.
+  </p>
+  <div class="mt-6 flex flex-wrap justify-center gap-2">
+    <app-button (click)="chooseAnother.emit()">Choose another PDF</app-button>
+    <app-button variant="secondary" (click)="resetRequested.emit()">Reset</app-button>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    :root {
+      --icon-surface: #ffffff;
+      --icon-border: #d0c6bf;
+      --icon-page: #f8f4f1;
+      --icon-ink: #272320;
+      --icon-accent: #2c3a63;
+      --icon-primary-ink: #fffbf8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --icon-surface: #151a28;
+        --icon-border: #2b3450;
+        --icon-page: #0e111b;
+        --icon-ink: #e5ebfa;
+        --icon-accent: #a9beff;
+        --icon-primary-ink: #0e111b;
+      }
+    }
+  </style>
+  <rect
+    x="1"
+    y="1"
+    width="30"
+    height="30"
+    rx="8"
+    fill="var(--icon-surface)"
+    stroke="var(--icon-border)"
+    stroke-width="1.5"
+  />
+  <path
+    d="M7.5 6.5h8.25l3.75 3.75v12.25a1.5 1.5 0 0 1-1.5 1.5H7.5a1.5 1.5 0 0 1-1.5-1.5V8a1.5 1.5 0 0 1 1.5-1.5Z"
+    fill="var(--icon-page)"
+    stroke="var(--icon-ink)"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M15.75 6.5V10.25h3.75"
+    fill="none"
+    stroke="var(--icon-ink)"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M9 12.5h5M9 15.5h3.5"
+    fill="none"
+    stroke="var(--icon-ink)"
+    stroke-width="1.4"
+    stroke-linecap="round"
+  />
+  <rect
+    x="13.5"
+    y="14.5"
+    width="12.5"
+    height="11"
+    rx="2.5"
+    fill="var(--icon-accent)"
+    stroke="var(--icon-surface)"
+    stroke-width="1.5"
+  />
+  <circle cx="17.25" cy="18.25" r="1.25" fill="var(--icon-primary-ink)" />
+  <path
+    d="M15.25 23.25l3.25-3.25 2.25 2.25 1.5-1.5 2 2.5"
+    fill="none"
+    stroke="var(--icon-primary-ink)"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

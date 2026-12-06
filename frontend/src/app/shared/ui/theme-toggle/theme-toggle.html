@@ -1,0 +1,10 @@
+<button
+  type="button"
+  class="inline-flex size-11 items-center justify-center rounded-[var(--radius-sm)] text-ink-secondary transition-colors duration-[var(--motion-fast)] ease-[var(--ease-out)] hover:bg-subtle hover:text-ink"
+  [attr.aria-label]="label()"
+  [attr.aria-pressed]="isDark()"
+  (click)="toggle()"
+>
+  <app-icon [name]="isDark() ? 'sun' : 'moon'" [size]="20" />
+</button>
+<p role="status" aria-live="polite" class="sr-only">{{ liveAnnouncement() }}</p>

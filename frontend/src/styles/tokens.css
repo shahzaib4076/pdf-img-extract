@@ -1,0 +1,207 @@
+/*
+ * PDFExtract design tokens.
+ * The only file in the app that may contain raw color values.
+ * Light values live in :root, dark values in [data-theme="dark"].
+ * @theme inline exposes semantic Tailwind utilities (bg-surface, text-ink, ...).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --page: #f8f4f1;
+  --surface: #ffffff;
+  --subtle: #fffbf8;
+  --sunken: #efeae7;
+
+  /* Text */
+  --ink: #272320;
+  --ink-strong: #14110e;
+  --ink-secondary: #505b7b;
+  --ink-tertiary: #635c57;
+  --ink-placeholder: #635c57;
+
+  /* Dividers and controls */
+  --line: #efeae7;
+  --line-strong: #d0c6bf;
+  --line-control: #757f94;
+
+  /* Accent */
+  --accent: #2c3a63;
+  --accent-hover: #1d2439;
+  --focus: #2c3a63;
+  --focus-ring-soft: rgba(44, 58, 99, 0.18);
+
+  /* Primary action */
+  --primary: #272320;
+  --primary-ink: #fffbf8;
+  --primary-hover: #14110e;
+
+  /* Status */
+  --success: #146c43;
+  --success-bg: #e8f5ec;
+  --error: #b3261e;
+  --error-bg: #fdecea;
+  --warning: #6b4e00;
+  --warning-bg: #fff6d6;
+
+  /* Badges and overlays */
+  --badge-bg: #f8f4f1;
+  --badge-ink: #272320;
+  --overlay: rgba(0, 0, 0, 0.5);
+
+  /* Elevation: two layers, 5-8% black */
+  --shadow-1: 0 1px 1px rgba(20, 17, 14, 0.04), 0 1px 3px rgba(20, 17, 14, 0.06);
+  --shadow-2: 0 1px 2px rgba(20, 17, 14, 0.05), 0 4px 10px rgba(20, 17, 14, 0.07);
+  --shadow-3: 0 2px 6px rgba(20, 17, 14, 0.06), 0 16px 36px rgba(20, 17, 14, 0.08);
+
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /* Motion */
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --motion-slow: 250ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Type: rem so zoom works */
+  --type-display: 1.75rem;
+  --type-display-leading: 2rem;
+  --type-h2: 1.25rem;
+  --type-h2-leading: 1.625rem;
+  --type-body: 1rem;
+  --type-body-leading: 1.625rem;
+  --type-secondary: 0.875rem;
+  --type-secondary-leading: 1.25rem;
+  --type-caption: 0.75rem;
+  --type-caption-leading: 1.25rem;
+  --type-mono: 0.8125rem;
+  --type-mono-leading: 1.25rem;
+
+  /* Font families */
+  --font-ui: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-technical: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono",
+    monospace;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --page: #0e111b;
+  --surface: #151a28;
+  --subtle: #1a2030;
+  --sunken: #0a0d15;
+
+  /* Text */
+  --ink: #e5ebfa;
+  --ink-strong: #fbfcfe;
+  --ink-secondary: #a9b2cc;
+  --ink-tertiary: #8791b0;
+  --ink-placeholder: #8791b0;
+
+  /* Dividers and controls */
+  --line: #1d2437;
+  --line-strong: #2b3450;
+  --line-control: #6c7899;
+
+  /* Accent */
+  --accent: #a9beff;
+  --accent-hover: #c6d4ff;
+  --focus: #a9beff;
+  --focus-ring-soft: rgba(169, 190, 255, 0.25);
+
+  /* Primary action: light fill, dark label */
+  --primary: #e5ebfa;
+  --primary-ink: #0e111b;
+  --primary-hover: #fbfcfe;
+
+  /* Status */
+  --success: #7edca0;
+  --success-bg: #0f2a1b;
+  --error: #ffb4ab;
+  --error-bg: #2a1213;
+  --warning: #f5ce73;
+  --warning-bg: #2a2110;
+
+  /* Badges and overlays */
+  --badge-bg: #1d2437;
+  --badge-ink: #e5ebfa;
+  --overlay: rgba(0, 0, 0, 0.65);
+
+  /* Elevation: two layers, 35-55% black */
+  --shadow-1: 0 1px 1px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 10px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 2px 6px rgba(0, 0, 0, 0.45), 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  /* Surfaces */
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-sunken: var(--sunken);
+
+  /* Text */
+  --color-ink: var(--ink);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-tertiary: var(--ink-tertiary);
+  --color-ink-placeholder: var(--ink-placeholder);
+
+  /* Lines and controls */
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-control: var(--line-control);
+
+  /* Accent and focus */
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-focus: var(--focus);
+
+  /* Primary action */
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-hover: var(--primary-hover);
+
+  /* Status */
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+
+  /* Badges and overlays */
+  --color-badge-bg: var(--badge-bg);
+  --color-badge-ink: var(--badge-ink);
+  --color-overlay: var(--overlay);
+
+  /* Elevation */
+  --shadow-l1: var(--shadow-1);
+  --shadow-l2: var(--shadow-2);
+  --shadow-l3: var(--shadow-3);
+
+  /* Fonts */
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-technical);
+
+  /* Type scale */
+  --text-display: var(--type-display);
+  --text-display--line-height: var(--type-display-leading);
+  --text-h2: var(--type-h2);
+  --text-h2--line-height: var(--type-h2-leading);
+  --text-body: var(--type-body);
+  --text-body--line-height: var(--type-body-leading);
+  --text-secondary: var(--type-secondary);
+  --text-secondary--line-height: var(--type-secondary-leading);
+  --text-caption: var(--type-caption);
+  --text-caption--line-height: var(--type-caption-leading);
+  --text-mono: var(--type-mono);
+  --text-mono--line-height: var(--type-mono-leading);
+
+}

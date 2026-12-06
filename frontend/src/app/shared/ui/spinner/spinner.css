@@ -1,0 +1,23 @@
+.spinner {
+  animation: spinner-turn calc(var(--motion-slow) * 3.2) linear infinite;
+}
+
+.busy {
+  display: none;
+}
+
+@keyframes spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    display: none;
+  }
+
+  .busy {
+    display: block;
+  }
+}

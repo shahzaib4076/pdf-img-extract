@@ -1,0 +1,21 @@
+<div
+  #panel
+  tabindex="-1"
+  role="alert"
+  class="rounded-[var(--radius-sm)] border border-error bg-error-bg p-4 text-error"
+>
+  <div class="flex gap-3">
+    <app-icon name="warning" [size]="20" class="mt-0.5" />
+    <div class="min-w-0">
+      <p class="font-semibold">{{ title() }}</p>
+      <p class="mt-1 [overflow-wrap:anywhere] text-secondary">{{ message() }}</p>
+    </div>
+  </div>
+
+  <div class="mt-4 flex flex-wrap gap-2">
+    @if (retryable()) {
+      <app-button (click)="retry.emit()">Retry</app-button>
+    }
+    <app-button variant="secondary" (click)="chooseAnother.emit()">Choose another file</app-button>
+  </div>
+</div>

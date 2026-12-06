@@ -1,0 +1,37 @@
+<div class="rounded-[var(--radius-sm)] border border-line bg-subtle p-4">
+  <p class="truncate text-body font-medium text-ink" [title]="file().name">{{ file().name }}</p>
+  <p class="mt-1 font-mono text-caption text-ink-secondary">{{ size() }}</p>
+
+  @if (kind() === 'uploading') {
+    <div class="mt-4">
+      <div class="flex items-center justify-between text-caption text-ink-secondary">
+        <span>Uploading</span>
+        <span class="font-mono">{{ percent() }}%</span>
+      </div>
+      <div
+        #progress
+        class="mt-2 h-2 overflow-hidden rounded-full bg-sunken"
+        role="progressbar"
+        tabindex="-1"
+        aria-label="Uploading {{ file().name }}"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="percent()"
+      >
+        <div
+          class="h-full rounded-full bg-accent transition-[width] duration-[var(--motion-fast)] ease-[var(--ease-out)]"
+          [style.width.%]="percent()"
+        ></div>
+      </div>
+    </div>
+  } @else {
+    <p class="mt-4 text-secondary text-ink-secondary" role="status">Reading images from your PDF…</p>
+    <div class="mt-2 h-2 overflow-hidden rounded-full bg-sunken" aria-hidden="true">
+      <div class="h-full w-1/2 animate-pulse rounded-full bg-accent motion-reduce:animate-none"></div>
+    </div>
+  }
+
+  <div class="mt-4">
+    <app-button variant="secondary" (click)="cancelRequested.emit()">Cancel</app-button>
+  </div>
+</div>

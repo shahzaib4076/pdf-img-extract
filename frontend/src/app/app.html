@@ -1,0 +1,24 @@
+<div class="flex min-h-dvh flex-col">
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-[var(--radius-sm)] focus:border focus:border-line-control focus:bg-surface focus:px-4 focus:text-ink focus:shadow-l1"
+  >
+    Skip to content
+  </a>
+
+  <app-top-bar class="enter block" />
+
+  <main
+    id="main"
+    tabindex="-1"
+    class="mx-auto w-full min-w-0 max-w-[75rem] flex-1 px-[clamp(1rem,4vw,1.5rem)] pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-8 sm:pt-10"
+  >
+    <app-intro class="enter enter--2 block" [limit]="store.maxUploadLabel()" />
+
+    <div id="workbench-slot" class="enter-fade enter-fade--3 mt-8 md:mt-10"><app-extract-page /></div>
+
+    <app-how-it-works class="mt-16 block md:mt-20" />
+  </main>
+
+  <app-footer class="block" [limit]="store.maxUploadLabel()" (whatsNewRequested)="openWhatsNew()" />
+</div>

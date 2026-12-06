@@ -1,0 +1,83 @@
+<section aria-labelledby="results-heading">
+  <div class="min-w-0">
+    <h2 #headingEl id="results-heading" tabindex="-1" class="text-h2 text-ink-strong">{{ heading() }}</h2>
+    <p
+      class="mt-1 truncate font-mono text-mono text-ink-secondary"
+      [title]="manifest().source.filename"
+    >
+      {{ manifest().source.filename }}
+    </p>
+    <p class="mt-2 font-mono text-caption text-ink-tertiary">{{ summary() }}</p>
+  </div>
+
+  <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+    <app-checkbox
+      [checked]="allSelected()"
+      [indeterminate]="someSelected()"
+      label="Select all images"
+      ariaLabel="Select all images"
+      (checkedChange)="selectAllChange.emit($event)"
+    />
+
+    <div class="flex flex-wrap gap-2">
+      <app-button
+        [loading]="downloadingAll()"
+        [disabled]="downloadingSelected()"
+        (click)="downloadAll.emit()"
+      >
+        Download all (.zip)
+      </app-button>
+      <app-button
+        variant="secondary"
+        [loading]="downloadingSelected()"
+        [disabled]="selectedDisabled()"
+        (click)="downloadSelected.emit()"
+      >
+        {{ selectedLabel() }}
+      </app-button>
+      <app-button
+        variant="ghost"
+        [disabled]="downloadingAll() || downloadingSelected()"
+        (click)="resetRequested.emit()"
+      >
+        Reset
+      </app-button>
+    </div>
+  </div>
+
+  @if (warnings().length > 0) {
+    <ul class="mt-4 space-y-1">
+      @for (warning of warnings(); track warning) {
+        <li class="text-caption text-ink-secondary">{{ warning }}</li>
+      }
+    </ul>
+  }
+
+  @if (downloadError(); as message) {
+    <p
+      class="mt-4 rounded-[var(--radius-sm)] border border-error bg-error-bg p-3 text-secondary text-error"
+      role="alert"
+    >
+      {{ message }}
+    </p>
+  }
+
+  <div class="mt-5 @container">
+    <ul
+      role="list"
+      class="grid grid-cols-2 gap-3 @min-[34rem]:grid-cols-3 @min-[52rem]:grid-cols-4"
+    >
+      @for (image of manifest().images; track image.id) {
+        <li class="min-w-0">
+          <app-image-card
+            [image]="image"
+            [selected]="selected().has(image.id)"
+            [downloading]="downloadingIds().has(image.id)"
+            (toggled)="toggleImage.emit(image.id)"
+            (download)="downloadImage.emit(image.id)"
+          />
+        </li>
+      }
+    </ul>
+  </div>
+</section>

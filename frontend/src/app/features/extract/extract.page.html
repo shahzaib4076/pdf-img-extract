@@ -1,0 +1,102 @@
+<section aria-label="PDF workbench" class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+  <div
+    class="min-w-0 self-start rounded-[var(--radius-md)] border border-line bg-surface p-4 shadow-l1 sm:p-6 lg:col-span-4"
+  >
+    @if (busy()) {
+      @if (file(); as file) {
+        <app-progress-panel
+          [kind]="busyKind()"
+          [file]="file"
+          [percent]="percent()"
+          (cancelRequested)="store.cancel()"
+        />
+      }
+    } @else {
+      <app-dropzone [help]="dropzoneHelp()" (fileSelected)="onFile($event)" />
+
+      @if (showFileCard()) {
+        @if (file(); as file) {
+          <div class="mt-4">
+            <app-file-card
+              [file]="file"
+              [showExtract]="isSelected()"
+              (extract)="store.extract()"
+              (remove)="store.reset()"
+            />
+          </div>
+        }
+      }
+
+      @if (invalidInfo(); as info) {
+        <div class="mt-4">
+          <app-error-panel
+            [title]="info.title"
+            [message]="info.message"
+            (chooseAnother)="chooseAnother()"
+          />
+        </div>
+      }
+    }
+
+    <p class="mt-4 flex items-start gap-2 text-caption text-ink-secondary">
+      <app-icon name="lock" [size]="16" class="mt-0.5" />
+      <span>Files are processed in memory and not stored.</span>
+    </p>
+  </div>
+
+  <div
+    class="min-w-0 min-h-[26rem] rounded-[var(--radius-md)] border border-line bg-surface p-4 shadow-l1 sm:p-6 lg:col-span-8"
+  >
+    @switch (state().kind) {
+      @case ('success') {
+        @if (manifest(); as manifest) {
+          <app-results-panel
+            [manifest]="manifest"
+            [selected]="store.selected()"
+            [downloadingAll]="store.downloadingAll()"
+            [downloadingSelected]="store.downloadingSelected()"
+            [downloadingIds]="store.downloadingIds()"
+            [downloadError]="store.downloadError()"
+            [maxImages]="store.limits().max_images"
+            (toggleImage)="store.toggle($event)"
+            (selectAllChange)="store.selectAll($event)"
+            (downloadAll)="store.downloadAll()"
+            (downloadSelected)="store.downloadSelected()"
+            (downloadImage)="store.downloadOne($event)"
+            (resetRequested)="store.reset()"
+          />
+        }
+      }
+      @case ('empty') {
+        <app-empty-result (chooseAnother)="chooseAnother()" (resetRequested)="store.reset()" />
+      }
+      @case ('error') {
+        @if (error(); as failure) {
+          <app-error-panel
+            [title]="errorTitle()"
+            [message]="failure.message"
+            [retryable]="failure.retryable"
+            (retry)="store.retry()"
+            (chooseAnother)="chooseAnother()"
+          />
+        }
+      }
+      @default {
+        <app-specimen-sheet />
+      }
+    }
+  </div>
+</section>
+
+<p class="sr-only" role="status" aria-live="polite">{{ announcement() }}</p>
+
+<app-action-bar
+  [label]="primaryLabel()"
+  [loading]="busy()"
+  [disabled]="primaryDisabled()"
+  [showReset]="showReset()"
+  (primary)="onPrimary()"
+  (resetRequested)="store.reset()"
+/>
+
+<app-whats-new (dismissed)="onWhatsNewDismissed()" />

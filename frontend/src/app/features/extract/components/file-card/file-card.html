@@ -1,0 +1,32 @@
+<div class="rounded-[var(--radius-sm)] border border-line bg-subtle p-4">
+  <div class="flex items-start gap-3">
+    <span class="grid size-10 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-surface text-ink-secondary">
+      <app-icon name="pdf" [size]="20" />
+    </span>
+    <div class="min-w-0 flex-1">
+      <p class="truncate text-body font-medium text-ink" [title]="file().name">{{ file().name }}</p>
+      <p class="mt-1 flex flex-wrap items-center gap-2 font-mono text-caption text-ink-secondary">
+        <app-badge>PDF</app-badge>
+        <span>{{ size() }}</span>
+      </p>
+    </div>
+    @if (showRemove()) {
+      <button
+        type="button"
+        class="grid size-11 shrink-0 place-items-center rounded-[var(--radius-sm)] text-ink-secondary hover:bg-surface hover:text-ink"
+        aria-label="Remove file"
+        (click)="remove.emit()"
+      >
+        <app-icon name="close" [size]="20" />
+      </button>
+    }
+  </div>
+
+  @if (showExtract()) {
+    <div class="mt-4 hidden min-[641px]:block">
+      <app-button [fullWidth]="true" [loading]="loading()" (click)="extract.emit()">
+        Extract images
+      </app-button>
+    </div>
+  }
+</div>

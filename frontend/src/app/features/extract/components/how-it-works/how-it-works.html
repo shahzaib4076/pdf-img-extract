@@ -1,0 +1,11 @@
+<section id="how-it-works" aria-labelledby="how-it-works-heading" class="scroll-mt-20">
+  <h2 id="how-it-works-heading" class="text-h2 text-ink-strong">How it works</h2>
+  <ol class="mt-6 grid gap-6 md:grid-cols-3">
+    @for (step of steps; track step.number) {
+      <li class="border-t border-line-strong pt-4">
+        <p class="font-mono text-mono text-ink-tertiary">{{ step.number }}</p>
+        <h3 class="mt-2 text-body font-semibold text-ink">{{ step.title }}</h3>
+      </li>
+    }
+  </ol>
+</section>

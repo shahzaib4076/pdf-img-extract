@@ -1,0 +1,29 @@
+<label
+  class="inline-flex min-h-11 min-w-11 items-center gap-3"
+  [class.cursor-pointer]="!disabled()"
+  [class.cursor-not-allowed]="disabled()"
+>
+  <span class="relative inline-flex size-5 shrink-0 items-center justify-center">
+    <input
+      #box
+      type="checkbox"
+      class="size-5 shrink-0 appearance-none rounded border border-line-control bg-surface transition-colors duration-[var(--motion-fast)] ease-[var(--ease-out)] checked:border-accent checked:bg-accent disabled:cursor-not-allowed disabled:border-line disabled:bg-sunken"
+      [checked]="checked()"
+      [disabled]="disabled()"
+      [attr.aria-label]="ariaLabel() || null"
+      (change)="onChange($event)"
+    />
+    @if (indeterminate()) {
+      <span class="pointer-events-none absolute inset-0 grid place-items-center" aria-hidden="true">
+        <span class="h-0.5 w-2.5 rounded-full bg-primary-ink"></span>
+      </span>
+    } @else if (checked()) {
+      <span class="pointer-events-none absolute inset-0 grid place-items-center" aria-hidden="true">
+        <app-icon name="check" [size]="16" class="text-primary-ink" />
+      </span>
+    }
+  </span>
+  @if (label()) {
+    <span class="text-secondary text-ink">{{ label() }}</span>
+  }
+</label>

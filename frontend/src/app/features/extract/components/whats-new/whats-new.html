@@ -1,0 +1,66 @@
+<dialog
+  #dialog
+  tabindex="-1"
+  aria-labelledby="whats-new-title"
+  aria-describedby="whats-new-body"
+  class="m-auto w-[min(36rem,calc(100vw-2rem))] max-h-[90dvh] overflow-y-auto rounded-[var(--radius-md)] border border-line bg-surface p-5 text-ink shadow-l2 backdrop:bg-[var(--overlay)] focus:outline-none focus-visible:outline-none focus-visible:shadow-l2 sm:p-6"
+  (close)="onNativeClose()"
+>
+  <div class="flex items-start justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-2 pt-1.5">
+      <app-badge>Version 2.0</app-badge>
+      <span class="font-mono text-caption text-ink-tertiary">Complete rebuild</span>
+    </div>
+    <button
+      type="button"
+      class="-mr-2 -mt-2 grid size-11 shrink-0 place-items-center rounded-[var(--radius-sm)] text-ink-secondary transition-colors duration-[var(--motion-fast)] ease-[var(--ease-out)] hover:bg-subtle hover:text-ink"
+      aria-label="Close"
+      (click)="onPrimaryAction()"
+    >
+      <app-icon name="close" [size]="20" />
+    </button>
+  </div>
+
+  <h2 id="whats-new-title" class="mt-2.5 text-h2 font-semibold text-ink-strong">
+    A ground-up rebuild of PDFExtract
+  </h2>
+  <p id="whats-new-body" class="mt-1.5 text-secondary text-ink-secondary">
+    After nine months, PDFExtract has been rebuilt from the ground up into a fast, modern image
+    extraction workbench.
+  </p>
+
+  <ul class="mt-4 grid gap-2.5">
+    @for (item of highlights; track item.title) {
+      <li
+        class="flex items-start gap-3 rounded-[var(--radius-sm)] border border-line bg-subtle p-3"
+      >
+        <span
+          class="grid size-8 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-surface text-accent"
+        >
+          <app-icon [name]="item.icon" [size]="16" />
+        </span>
+        <div class="min-w-0">
+          <p class="text-secondary font-semibold text-ink-strong">{{ item.title }}</p>
+          <p class="mt-0.5 text-caption text-ink-secondary">{{ item.detail }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+
+  <p class="mt-4 flex items-center gap-2 text-caption text-ink-secondary">
+    <app-icon name="lock" [size]="16" class="shrink-0" />
+    <span>Files are processed in memory and not stored.</span>
+  </p>
+
+  <div class="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <a
+      href="#how-it-works"
+      class="inline-flex min-h-11 items-center text-body text-ink-secondary underline underline-offset-4 hover:text-ink"
+      (click)="onHowItWorks()"
+      >How it works</a
+    >
+    <app-button #primaryAction variant="primary" (click)="onPrimaryAction()"
+      >Start extracting</app-button
+    >
+  </div>
+</dialog>
